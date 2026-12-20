@@ -1,0 +1,51 @@
+{
+  "format": "alcance-voz-v1",
+  "quote": "COT-1048",
+  "rows": [
+    {
+      "id": "clara",
+      "decision": "quote",
+      "amount": 7200,
+      "before": 840000,
+      "after": 720000,
+      "delta": -120000,
+      "warning": false
+    },
+    {
+      "id": "revisada",
+      "decision": "quote",
+      "amount": 7200,
+      "before": 840000,
+      "after": 720000,
+      "delta": -120000,
+      "warning": false
+    },
+    {
+      "id": "duda",
+      "decision": "review",
+      "amount": null,
+      "before": 840000,
+      "after": 840000,
+      "delta": 0,
+      "warning": true
+    },
+    {
+      "id": "contradiccion",
+      "decision": "review",
+      "amount": null,
+      "before": 840000,
+      "after": 840000,
+      "delta": 0,
+      "warning": true
+    },
+    {
+      "id": "transcripcion",
+      "decision": "review",
+      "amount": null,
+      "before": 840000,
+      "after": 840000,
+      "delta": 0,
+      "warning": true
+    }
+  ]
+}
