@@ -1,20 +1,34 @@
 # Orbit Eval
 
-**¿Publicarías una versión que mejora de 31 a 37 aciertos, pero cobra RD$1,200 de más?**
+[![Orbit Eval en main](https://github.com/Deividc47/orbit-eval/actions/workflows/orbit-eval.yml/badge.svg?branch=main)](https://github.com/Deividc47/orbit-eval/actions/workflows/orbit-eval.yml)
+[English](README.en.md) · [Probar en un minuto](#probar-en-un-minuto) · [Integrar tus datos](docs/entradas.md) · [Resultados](docs/aceptacion.md)
 
-Orbit Eval compara dos lotes de respuestas de un asistente de cotizaciones en español e inglés. Identifica el campo que cambió, comprueba cada respuesta contra una referencia y comunica el resultado a la terminal o a GitHub Actions.
+**Detecta errores de precio en respuestas de IA antes de integrar un cambio.** Orbit Eval es una herramienta de terminal que compara dos versiones de un asistente de cotizaciones en español e inglés. GitHub Actions recibe el veredicto y el equipo puede ver qué respuesta cambió, cuánto se desvió y qué regla falló.
 
-[Plan de trabajo](docs/superpowers/plans/2026-12-20-orbit-eval.md) · [Diseño](docs/superpowers/specs/2026-12-20-orbit-eval-design.md) · [Evidencia](docs/aceptacion.md) · [Procedencia](ORIGEN.md)
+## Un cobro de más entre 37 aciertos
 
-## Demostración en un minuto
+Un técnico instala dos aires acondicionados a RD$3,000 cada uno. Puede reutilizar una de las bases, así que solo necesita una nueva de RD$1,200. El total correcto es **RD$7,200**.
 
-Desde esta carpeta, con Node.js 22.14 o posterior y npm. No necesitas instalar paquetes, descargar modelos ni configurar claves. Los ejemplos son simulados.
+En la simulación, la versión B acierta seis casos más que A. Sin embargo, en español cobra dos bases y eleva la factura a **RD$8,400**. Orbit Eval señala el caso exacto y bloquea el cambio.
 
-**1. Detecta el cobro extra.** Ejecuta el primer comando por separado. Devuelve código 1 de forma intencional.
+| Resultado de la simulación | Aciertos de B | Pares ES/EN coherentes | Casos críticos en B | Decisión |
+|---|---:|---:|---:|---|
+| [B con el sobrecargo](docs/resultados/bloqueado.json) | 37/40 | 19/20 | 1 | **Bloquear** |
+| [B con el importe corregido](docs/resultados/corregido.json) | 38/40 | 20/20 | 0 | **Aprobar** |
+
+A obtiene 31/40 en ambas comparaciones. Quedan dos avisos en B después de la corrección, uno por el idioma declarado y otro por la referencia de la orden de trabajo. Los ejemplos son sintéticos y permiten reproducir el comportamiento del evaluador.
+
+## Probar en un minuto
+
+Necesitas **Node.js 22.14 o posterior** y npm. Después de clonar el repositorio puedes trabajar sin conexión. No necesitas instalar paquetes ni configurar claves.
 
 ```sh
+git clone https://github.com/Deividc47/orbit-eval.git
+cd orbit-eval
 npm run demo
 ```
+
+El primer comando de evaluación devuelve **código 1** a propósito. Este es un extracto de la salida.
 
 ```text
 Orbit Eval 0.1.0 · BLOQUEADO
@@ -26,79 +40,31 @@ Críticos en B 1 · Pares coherentes 19/20 · ES 18/20 · EN 19/20
   CRÍTICO · REGRESIÓN · included-06-es · amount esperado 7200, A 7200, B 8400
 ```
 
-En OT-106 el cliente necesita dos instalaciones a RD$3,000 y una sola base nueva a RD$1,200. La segunda base se reutiliza. El candidato B cobró ambas en la variante española.
-
-**2. Comprueba la corrección.** Este comando usa el mismo lote A y un candidato de ejemplo con la partida corregida. Después verifica el contrato de Alcance Voz.
+Comprueba ahora el candidato corregido y ejecuta las pruebas del evaluador.
 
 ```sh
 npm run check
-```
-
-El resultado es **aprobado** con 38/40 aciertos, 20/20 pares coherentes y cero críticos. Sigue habiendo una regresión en el idioma declarado y un error de fuente que ya existía. El control de Voz exige los cinco casos correctos.
-
-**3. Reproduce la prueba de detección.** El lote alterado contiene cinco errores deliberados. El resultado esperado es un bloqueo. Para verificar que la herramienta detecta exactamente esos cinco casos, ejecuta las pruebas automáticas.
-
-```sh
-node bin/orbit-eval.mjs compare examples/a.json examples/regressions.json
 npm test
 ```
 
-## Evaluar tus archivos
+El control conjunto devuelve **código 0** cuando pasan las cotizaciones y los cinco casos de Alcance Voz. Una entrada inválida devuelve **código 2**.
 
-```sh
-node bin/orbit-eval.mjs compare examples/a.json examples/b.json --json
-node bin/orbit-eval.mjs voz examples/voz.json
-npm run check -- examples/a.json examples/b.json examples/voz.json
-```
+## Cómo decide
 
-| Código | Decisión | Qué hacer |
-|---|---|---|
-| 0 | Aprobado | Revisar los avisos no críticos antes de lanzar. |
-| 1 | Bloqueado | Consultar el ID y corregir el resultado del candidato. |
-| 2 | Entrada inválida | Verificar ruta, estructura, conjunto e identificadores. |
-
-Con `--json`, el comando individual escribe el informe en stdout o el error de entrada en stderr. El tamaño máximo es 1 MiB por archivo. En el control conjunto, una entrada inválida tiene prioridad sobre un bloqueo.
-
-### Desde Orbit API
-
-En Evaluaciones de IA elige **Evaluación** del asistente de cotizaciones y exporta el informe JSON. El primer archivo aporta su lado A y el segundo su lado B. Para comparar los dos lados de un mismo informe, indica dos veces su ruta.
-
-```sh
-node bin/orbit-eval.mjs compare examples/orbit-demo.json examples/orbit-demo.json
-```
-
-Se admiten tres entradas de cotizaciones.
-
-- [Mapa de respuestas](examples/a.json) con los 40 IDs exactos de evaluación. Los importes van en pesos dominicanos. Si se requiere aclaración, la decisión es `review` y el importe es `null`.
-- [Informe de Orbit](examples/orbit-demo.json) con `format: "orbit-quotes-v1"` y `split: "evaluation"`. El comparador vuelve a calcular todos los resultados con sus propias referencias. Los conjuntos personalizados de texto quedan fuera de este piloto.
-- [Ejecución con metadatos](examples/b.json) con `format: "orbit-eval-run-v1"`, `version`, `results` y un costo total opcional en `costUsd`. Identifica cada versión con hasta 64 letras ASCII, números, puntos, guiones y guiones bajos, empezando por un carácter alfanumérico. El costo declarado no influye en la aprobación. Si no está disponible se informa como desconocido.
-
-Los datos de ejemplo son visibles. Para evaluar a un proveedor, genera sus respuestas a partir de las preguntas sin compartir la clave de resultados esperados. Usa únicamente datos autorizados y evita colocar datos privados en los cinco campos evaluados.
-
-### Desde Alcance Voz
-
-Hay una captura incluida en el repositorio. Para actualizarla sin escribir en Alcance Voz, usa una copia local de confianza. El comando importa su código y llama a `review(text)` sobre cinco notas ficticias.
-
-```sh
-mkdir -p tmp
-node scripts/capture-voz.mjs ../alcance-voz > tmp/voz-actual.json
-node bin/orbit-eval.mjs voz tmp/voz-actual.json --json
-```
-
-Una confirmación de COT-1048 devuelve 720000 centavos, equivalentes a RD$7,200. Ante una duda, la pantalla conserva 840000 centavos, pero no existe una nueva cantidad autorizada. Orbit Eval exige `amount: null`, `decision: "review"`, advertencia activa y diferencia cero. Esta prueba mide la interpretación del texto en español. La transcripción de audio se evalúa en Alcance Voz.
-
-## Reglas de decisión
-
-El [motor de Orbit](src/orbit.mjs) evalúa importe, moneda, decisión, idioma declarado y fuente. Un caso correcto en A que falla en B es una regresión. El cambio inverso es una corrección. Un error en ambos lados es persistente. Cada variante cuenta una vez aunque cambien varios campos.
-
-B debe acertar al menos **36/40**, mantener los **20 pares** con igual importe, moneda y decisión entre idiomas y no tener ningún crítico. Son críticos los importes y monedas incorrectos y autorizar una cotización cuando correspondía revisar. Un error financiero bloquea incluso si ambos idiomas coinciden en el mismo precio equivocado. El origen de los casos y las referencias está en [ORIGEN.md](ORIGEN.md).
+1. **Valida los datos.** El [comparador](src/compare.mjs) exige los 40 identificadores de evaluación. Recalcula los resultados contra las referencias de [Orbit API](src/orbit.mjs), incluso si el archivo importado trae su propio veredicto.
+2. **Compara A y B.** Una respuesta correcta que empieza a fallar es una regresión. El cambio inverso es una corrección. Si ambas versiones fallan, el error es persistente. Cada respuesta cuenta una sola vez.
+3. **Aplica las reglas de negocio.** B necesita al menos **36/40 aciertos**, **20/20 pares** con el mismo importe, moneda y decisión, y **cero errores críticos**. Un importe o moneda incorrectos, o autorizar un precio que requería revisión, bastan para bloquear el cambio. Cobrar de más en ambos idiomas también lo bloquea.
+4. **Verifica [Alcance Voz](https://github.com/Deividc47/alcance-voz) por separado.** El [adaptador](src/voz.mjs) comprueba cinco decisiones sobre notas en español. Ante una duda, la aplicación debe pedir revisión y dejar el importe autorizado en `null`. Esta prueba evalúa la interpretación del texto. El reconocimiento de audio se prueba en Alcance Voz.
 
 ## Integración continua
 
-El [flujo de GitHub Actions](.github/workflows/orbit-eval.yml) ejecuta las pruebas y después `npm run check`. Por defecto usa el lado A de [Orbit](examples/orbit-demo.json), el [candidato B](candidate/quotes.json) y la [captura de Voz](examples/voz.json). Son archivos versionados. Al integrar una aplicación real, sustituye las rutas por las salidas nuevas del proceso de construcción o entrega los tres archivos explícitamente. El flujo no consulta versiones externas de los proyectos.
+El [flujo de GitHub Actions](.github/workflows/orbit-eval.yml) ejecuta `npm test` y después `npm run check` en cada solicitud hacia `main` y en cada actualización de esa rama. El control **Orbit Eval / Cotizaciones y Voz** falla si cualquiera de los dos comandos devuelve un código distinto de cero.
 
-Una [salida distinta de cero](https://docs.github.com/en/actions/how-tos/create-and-publish-actions/set-exit-codes) falla el paso. Cuando exista un remoto, exige el control **Orbit Eval / Cotizaciones y Voz** en las [reglas de la rama de destino](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) para impedir que se fusione una solicitud que no lo supere.
+Los datos predeterminados son [la referencia A](examples/orbit-demo.json), [el candidato B](candidate/quotes.json) y [la captura de Voz](examples/voz.json). Para evaluar una versión nueva de tu asistente, genera sus respuestas y pasa los archivos al control. El flujo incluido trabaja con las capturas versionadas y no llama a proveedores de IA.
 
-## English
+```sh
+npm run check -- examples/orbit-demo.json candidate/quotes.json examples/voz.json
+node bin/orbit-eval.mjs compare examples/orbit-demo.json candidate/quotes.json --json
+```
 
-Orbit Eval is a local regression check for Spanish and English HVAC quote assistants. Run `npm run demo` to reproduce a deliberately blocked release, then `npm run check` to verify the corrected candidate and five Alcance Voz cases. Use `npm test` to validate the evaluator. Node.js 22.14+ is required. No network access, installation or API keys are needed. The bilingual samples are synthetic. The separate Spanish voice-note checks operate on structured outputs from text, not audio recordings.
+[Formatos y códigos de salida](docs/entradas.md) · [Pruebas y límites](docs/aceptacion.md) · [Procedencia](ORIGEN.md) · [Diseño](docs/superpowers/specs/2026-12-20-orbit-eval-design.md) · [Plan de trabajo](docs/superpowers/plans/2026-12-20-orbit-eval.md)

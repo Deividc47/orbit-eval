@@ -33,4 +33,4 @@ Para probar una solicitud de cambios de forma manual en una copia local, cambia 
 
 ## Límites de la evidencia
 
-Los 40 casos comparten plantillas. Las referencias son visibles y la prueba de cinco cambios verifica el detector sobre esos datos. No demuestra generalización a otras industrias, precisión del español dominicano ni ahorro real. En el control predeterminado se evalúan instantáneas incluidas en el repositorio. Para una entrega real, el proyecto que produce respuestas debe suministrar la salida nueva de la versión candidata. La verificación remota de GitHub Actions y la obligatoriedad del control en la rama siguen pendientes por decisión de mantener el piloto local.
+Los 40 casos comparten plantillas. Las referencias son visibles y la prueba de cinco cambios verifica el detector sobre esos datos. No demuestra generalización a otras industrias, precisión del español dominicano ni ahorro real. En el control predeterminado se evalúan instantáneas incluidas en el repositorio. Para una entrega real, el proyecto que produce respuestas debe suministrar la salida nueva de la versión candidata.
