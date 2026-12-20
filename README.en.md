@@ -20,6 +20,10 @@ CRÍTICO · REGRESIÓN · included-06-es · amount esperado 7200, A 7200, B 8400
 | [Original B](docs/resultados/bloqueado.json) | 37/40 | 19/20 | 1 | **Block** |
 | [Corrected B](docs/resultados/corregido.json) | 38/40 | 20/20 | 0 | **Pass** |
 
+> **Verified on GitHub.** [Pull request #1](https://github.com/Deividc47/orbit-eval/pull/1) introduced the same overcharge in both languages. The candidate met the accuracy threshold (36/40) and matched across all 20 pairs. The critical pricing rule alone blocked the merge into `main`. Restoring both amounts cleared the required check.
+>
+> [Blocked run](https://github.com/Deividc47/orbit-eval/actions/runs/50635135407/job/156242552702) · [Passing run](https://github.com/Deividc47/orbit-eval/actions/runs/50635206147/job/156242777371)
+
 ## Quick start
 
 Use Node.js 22.14+ and npm. The CLI runs offline after cloning, with no package installation or API keys.

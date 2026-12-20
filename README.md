@@ -18,6 +18,10 @@ En la simulación, la versión B acierta seis casos más que A. Sin embargo, en 
 
 A obtiene 31/40 en ambas comparaciones. Quedan dos avisos en B después de la corrección, uno por el idioma declarado y otro por la referencia de la orden de trabajo. Los ejemplos son sintéticos y permiten reproducir el comportamiento del evaluador.
 
+> **Prueba en GitHub.** En la [solicitud #1](https://github.com/Deividc47/orbit-eval/pull/1) introdujimos el mismo sobrecargo en ambos idiomas. Con 36/40 aciertos y 20/20 pares coherentes, el único motivo de bloqueo fue el precio. GitHub protegió `main` hasta que corregimos ambos importes.
+>
+> [Ver el bloqueo](https://github.com/Deividc47/orbit-eval/actions/runs/50635135407/job/156242552702) · [Ver la corrección aprobada](https://github.com/Deividc47/orbit-eval/actions/runs/50635206147/job/156242777371)
+
 ## Probar en un minuto
 
 Necesitas **Node.js 22.14 o posterior** y npm. Después de clonar el repositorio puedes trabajar sin conexión. No necesitas instalar paquetes ni configurar claves.
