@@ -1,4 +1,4 @@
-import { compare, parseRun } from './orbit.mjs'
+import { compare, fields, parseRun } from './orbit.mjs'
 
 const split = 'evaluation'
 
@@ -11,6 +11,7 @@ function readSide(input, side) {
     if (input.split !== split) throw Error('split')
     results = input[side]
   } else if (format === 'orbit-eval-run-v1') {
+    if (Object.hasOwn(input, 'split') && input.split !== split) throw Error('split')
     results = input.results
     version = input.version
     costUsd = input.costUsd ?? null
@@ -18,6 +19,23 @@ function readSide(input, side) {
       throw Error('version')
     if (costUsd !== null && (!Number.isFinite(costUsd) || costUsd < 0)) throw Error('cost')
   } else if (format !== 'map') throw Error('format')
+  // Orbit accepts provider envelopes. Never silently prefer them over direct values.
+  for (const answer of Object.values(results ?? {})) {
+    if (!answer || typeof answer !== 'object' || Array.isArray(answer)) throw Error('schema')
+    const choices = Object.hasOwn(answer, 'choices')
+    const content = Object.hasOwn(answer, 'content')
+    if (!choices && !content) continue
+    if ((choices && content) || fields.some((field) => Object.hasOwn(answer, field)))
+      throw Error('ambiguous')
+    if (choices && (!Array.isArray(answer.choices) || answer.choices.length !== 1))
+      throw Error('choices')
+    if (
+      content &&
+      (!Array.isArray(answer.content) ||
+        answer.content.filter((part) => part?.type === 'text').length !== 1)
+    )
+      throw Error('content')
+  }
   return { answers: parseRun(results, split), meta: { format, version, costUsd } }
 }
 

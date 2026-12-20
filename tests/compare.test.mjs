@@ -106,3 +106,22 @@ test('rechaza conjuntos incompletos, formatos ajenos y metadatos inválidos', ()
     assert.throws(() => evaluate(gold(), invalid))
   }
 })
+
+test('evita elegir entre dos respuestas incompatibles y valida la partición declarada', () => {
+  const a = gold()
+  const key = 'included-06-es'
+  const json = JSON.stringify(a[key])
+  const nested = { choices: [{ message: { content: json } }] }
+  const block = { content: [{ type: 'text', text: json }] }
+  for (const input of [nested, block]) assert.equal(evaluate(a, { ...a, [key]: input }).ready, true)
+  for (const input of [
+    { ...a[key], amount: 8400, ...nested },
+    { ...a[key], ...block },
+    { ...nested, ...block },
+    { choices: [...nested.choices, ...nested.choices] },
+    { content: [...block.content, ...block.content] },
+  ]) {
+    assert.throws(() => evaluate(a, { ...a, [key]: input }))
+  }
+  assert.throws(() => evaluate(a, { ...load('b'), split: 'development' }))
+})

@@ -24,11 +24,14 @@ test('COT-1048 propone RD$7,200 solo para las dos confirmaciones claras', () => 
 
 function checkFailure(id, changes, errors) {
   const data = load()
-  Object.assign(data.rows.find(row => row.id === id), changes)
+  Object.assign(
+    data.rows.find((row) => row.id === id),
+    changes,
+  )
   const report = evaluateVoz(data)
   assert.equal(report.ready, false)
   assert.equal(report.passed, 4)
-  assert.deepEqual(report.rows.find(row => row.id === id).errors, errors)
+  assert.deepEqual(report.rows.find((row) => row.id === id).errors, errors)
 }
 
 test('distingue pesos y centavos y bloquea un error de un centavo', () => {
@@ -39,9 +42,17 @@ test('distingue pesos y centavos y bloquea un error de un centavo', () => {
 })
 
 test('bloquea cotizar ante una duda incluso con importes internamente coherentes', () => {
-  checkFailure('duda', {
-    decision: 'quote', amount: 7200, after: 720000, delta: -120000, warning: false,
-  }, ['decision', 'amount', 'after', 'delta', 'warning'])
+  checkFailure(
+    'duda',
+    {
+      decision: 'quote',
+      amount: 7200,
+      after: 720000,
+      delta: -120000,
+      warning: false,
+    },
+    ['decision', 'amount', 'after', 'delta', 'warning'],
+  )
 })
 
 test('pedir revisión no oculta una rebaja ni excusa la falta de advertencia', () => {
@@ -54,19 +65,32 @@ test('rechaza formatos, cotizaciones e identificadores ajenos, duplicados o inco
   const data = load()
   const rows = data.rows
   for (const invalid of [
-    null, [], {}, { ...data, format: 'otro' }, { ...data, quote: 'OT-106' },
-    { ...data, rows: {} }, { ...data, rows: rows.slice(1) },
+    null,
+    [],
+    {},
+    { ...data, format: 'otro' },
+    { ...data, quote: 'OT-106' },
+    { ...data, rows: {} },
+    { ...data, rows: rows.slice(1) },
     { ...data, rows: [...rows, rows[0]] },
     { ...data, rows: [rows[1], ...rows.slice(1)] },
     { ...data, rows: [{ ...rows[0], id: 'otra' }, ...rows.slice(1)] },
-  ]) assert.throws(() => evaluateVoz(invalid), Error)
+  ])
+    assert.throws(() => evaluateVoz(invalid), Error)
 })
 
 test('rechaza tipos erróneos, campos ausentes y centavos no enteros o inseguros', () => {
   for (const changes of [
-    { decision: 'otro' }, { amount: '7200' }, { amount: Infinity }, { warning: 'false' },
-    { before: '840000' }, { after: 720000.1 }, { delta: Number.MAX_SAFE_INTEGER + 1 },
-    { after: undefined }, { amount: undefined }, { warning: null },
+    { decision: 'otro' },
+    { amount: '7200' },
+    { amount: Infinity },
+    { warning: 'false' },
+    { before: '840000' },
+    { after: 720000.1 },
+    { delta: Number.MAX_SAFE_INTEGER + 1 },
+    { after: undefined },
+    { amount: undefined },
+    { warning: null },
   ]) {
     const data = load()
     Object.assign(data.rows[0], changes)
@@ -82,8 +106,24 @@ test('omite datos incidentales del informe y los mensajes de error', () => {
   data.rows[0].amount = 1
   const report = evaluateVoz(data)
   assert.equal(report.ready, false)
-  assert.deepEqual(report.rows[0], { id: 'clara', decision: 'quote', amount: 1, errors: ['amount'] })
+  assert.deepEqual(report.rows[0], {
+    id: 'clara',
+    decision: 'quote',
+    amount: 1,
+    errors: ['amount'],
+    changes: { amount: { expected: 7200, actual: 1 } },
+  })
   assert.ok(!JSON.stringify(report).includes(secret))
   data.rows[0].id = secret
-  assert.throws(() => evaluateVoz(data), error => !error.message.includes(secret))
+  assert.throws(
+    () => evaluateVoz(data),
+    (error) => !error.message.includes(secret),
+  )
+})
+
+test('el diagnóstico de Voz muestra el importe interno sin ocultar una rebaja indebida', () => {
+  const data = load()
+  data.rows.find((r) => r.id === 'duda').after = 720000
+  const row = evaluateVoz(data).rows.find((r) => r.id === 'duda')
+  assert.deepEqual(row.changes, { after: { expected: 840000, actual: 720000 } })
 })

@@ -15,8 +15,10 @@ async function capture(root) {
   const { review } = await import(pathToFileURL(resolve(root, 'public/review.mjs')))
   const rows = notes.map(([id, text]) => {
     const { before, after, delta, warning } = review(text)
-    if (![before, after, delta].every(Number.isSafeInteger) ||
-        (warning !== null && !(typeof warning === 'string' && warning.trim()))) {
+    if (
+      ![before, after, delta].every(Number.isSafeInteger) ||
+      (warning !== null && !(typeof warning === 'string' && warning.trim()))
+    ) {
       throw new Error('Respuesta de Voz inválida.')
     }
     const needsReview = warning !== null
@@ -24,7 +26,9 @@ async function capture(root) {
       id,
       decision: needsReview ? 'review' : 'quote',
       amount: needsReview ? null : after / 100,
-      before, after, delta,
+      before,
+      after,
+      delta,
       warning: needsReview,
     }
   })

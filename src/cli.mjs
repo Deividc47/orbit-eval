@@ -26,7 +26,7 @@ function summarize(report) {
       'Alcance Voz · COT-1048 · ' + report.passed + '/' + report.total,
       ...report.rows.map(
         (r) =>
-          `  ${r.id} · ${r.decision} · ${r.amount === null ? 'sin precio autorizado' : r.amount + ' DOP'} · ${r.errors.join(', ') || 'OK'}`,
+          `  ${r.id} · ${r.decision} · ${r.amount === null ? 'sin precio autorizado' : r.amount + ' DOP'} · ${r.errors.map((key) => key + ' esperado ' + r.changes[key].expected + ', recibido ' + r.changes[key].actual).join(' | ') || 'OK'}`,
       ),
     ]
   }
