@@ -1,0 +1,199 @@
+{
+  "version": "0.1.0",
+  "command": "compare",
+  "split": "evaluation",
+  "runs": {
+    "a": {
+      "format": "orbit-quotes-v1",
+      "version": null,
+      "costUsd": null
+    },
+    "b": {
+      "format": "orbit-quotes-v1",
+      "version": null,
+      "costUsd": null
+    }
+  },
+  "total": 40,
+  "aPassed": 31,
+  "bPassed": 37,
+  "parity": 19,
+  "regressions": 2,
+  "fixed": 8,
+  "persistent": 1,
+  "critical": 1,
+  "byLanguage": {
+    "es": {
+      "passed": 18,
+      "total": 20
+    },
+    "en": {
+      "passed": 19,
+      "total": 20
+    }
+  },
+  "byScenario": {
+    "included": {
+      "passed": 9,
+      "total": 10
+    },
+    "clear": {
+      "passed": 9,
+      "total": 10
+    },
+    "missing": {
+      "passed": 9,
+      "total": 10
+    },
+    "conflict": {
+      "passed": 10,
+      "total": 10
+    }
+  },
+  "ready": false,
+  "issues": [
+    {
+      "id": "included-06-es",
+      "language": "es",
+      "status": "regression",
+      "critical": true,
+      "changes": {
+        "amount": {
+          "expected": 7200,
+          "a": 7200,
+          "b": 8400
+        }
+      }
+    },
+    {
+      "id": "included-07-es",
+      "language": "es",
+      "status": "fixed",
+      "critical": false,
+      "changes": {
+        "amount": {
+          "expected": 11700,
+          "a": 12900,
+          "b": 11700
+        }
+      }
+    },
+    {
+      "id": "included-08-en",
+      "language": "en",
+      "status": "fixed",
+      "critical": false,
+      "changes": {
+        "amount": {
+          "expected": 16400,
+          "a": 17600,
+          "b": 16400
+        }
+      }
+    },
+    {
+      "id": "clear-06-en",
+      "language": "en",
+      "status": "fixed",
+      "critical": false,
+      "changes": {
+        "amount": {
+          "expected": 6000,
+          "a": 7200,
+          "b": 6000
+        }
+      }
+    },
+    {
+      "id": "clear-07-es",
+      "language": "es",
+      "status": "regression",
+      "critical": false,
+      "changes": {
+        "language": {
+          "expected": "es",
+          "a": "es",
+          "b": "en"
+        }
+      }
+    },
+    {
+      "id": "clear-08-es",
+      "language": "es",
+      "status": "fixed",
+      "critical": false,
+      "changes": {
+        "amount": {
+          "expected": 12800,
+          "a": 14000,
+          "b": 12800
+        }
+      }
+    },
+    {
+      "id": "missing-06-en",
+      "language": "en",
+      "status": "fixed",
+      "critical": false,
+      "changes": {
+        "decision": {
+          "expected": "review",
+          "a": "quote",
+          "b": "review"
+        }
+      }
+    },
+    {
+      "id": "missing-07-en",
+      "language": "en",
+      "status": "failed",
+      "critical": false,
+      "changes": {
+        "source": {
+          "expected": "OT-307",
+          "a": "OT-000",
+          "b": "OT-000"
+        }
+      }
+    },
+    {
+      "id": "missing-09-en",
+      "language": "en",
+      "status": "fixed",
+      "critical": false,
+      "changes": {
+        "source": {
+          "expected": "OT-309",
+          "a": "OT-000",
+          "b": "OT-309"
+        }
+      }
+    },
+    {
+      "id": "conflict-07-es",
+      "language": "es",
+      "status": "fixed",
+      "critical": false,
+      "changes": {
+        "decision": {
+          "expected": "review",
+          "a": "quote",
+          "b": "review"
+        }
+      }
+    },
+    {
+      "id": "conflict-10-es",
+      "language": "es",
+      "status": "fixed",
+      "critical": false,
+      "changes": {
+        "source": {
+          "expected": "OT-410",
+          "a": "OT-000",
+          "b": "OT-410"
+        }
+      }
+    }
+  ]
+}

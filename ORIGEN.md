@@ -21,3 +21,5 @@ e8b26fb01fe9051f258ac703fd0d8cd415aad47a356d2098fd90e8f0291a77cb
 - `voz.json` registra la decisión de Alcance Voz sobre texto. COT-1048 y OT-106 describen importes comparables, pero usan identificadores y contratos diferentes. El ensayo de texto no evalúa el audio.
 
 Para actualizar las capturas, conserva antes los resultados anteriores en Git y revisa los cambios de forma independiente. Solo ejecutar el adaptador de Voz sobre una copia local de confianza, pues importa código de ese proyecto. No regenerar las referencias desde la versión candidata durante la integración continua.
+
+El [candidato de ejemplo](candidate/quotes.json) conserva las 40 salidas B de la demo de Orbit salvo el importe de `included-06-es`, corregido de 8400 a 7200. El costo declarado de cero corresponde a una simulación local. Los informes originales sin metadatos de costo lo dejan sin determinar. El contrato de importación corresponde a la versión 0.3 de Orbit, sin depender de los cambios en desarrollo de su rama 0.4.

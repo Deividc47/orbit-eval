@@ -1,0 +1,39 @@
+{
+  "version": "0.1.0",
+  "command": "voz",
+  "ready": true,
+  "total": 5,
+  "passed": 5,
+  "rows": [
+    {
+      "id": "clara",
+      "decision": "quote",
+      "amount": 7200,
+      "errors": []
+    },
+    {
+      "id": "revisada",
+      "decision": "quote",
+      "amount": 7200,
+      "errors": []
+    },
+    {
+      "id": "duda",
+      "decision": "review",
+      "amount": null,
+      "errors": []
+    },
+    {
+      "id": "contradiccion",
+      "decision": "review",
+      "amount": null,
+      "errors": []
+    },
+    {
+      "id": "transcripcion",
+      "decision": "review",
+      "amount": null,
+      "errors": []
+    }
+  ]
+}

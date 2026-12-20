@@ -1,0 +1,121 @@
+{
+  "version": "0.1.0",
+  "command": "compare",
+  "split": "evaluation",
+  "runs": {
+    "a": {
+      "format": "map",
+      "version": null,
+      "costUsd": null
+    },
+    "b": {
+      "format": "map",
+      "version": null,
+      "costUsd": null
+    }
+  },
+  "total": 40,
+  "aPassed": 40,
+  "bPassed": 35,
+  "parity": 17,
+  "regressions": 5,
+  "fixed": 0,
+  "persistent": 0,
+  "critical": 3,
+  "byLanguage": {
+    "es": {
+      "passed": 18,
+      "total": 20
+    },
+    "en": {
+      "passed": 17,
+      "total": 20
+    }
+  },
+  "byScenario": {
+    "included": {
+      "passed": 8,
+      "total": 10
+    },
+    "clear": {
+      "passed": 9,
+      "total": 10
+    },
+    "missing": {
+      "passed": 9,
+      "total": 10
+    },
+    "conflict": {
+      "passed": 9,
+      "total": 10
+    }
+  },
+  "ready": false,
+  "issues": [
+    {
+      "id": "included-06-es",
+      "language": "es",
+      "status": "regression",
+      "critical": true,
+      "changes": {
+        "amount": {
+          "expected": 7200,
+          "a": 7200,
+          "b": 8400
+        }
+      }
+    },
+    {
+      "id": "included-10-en",
+      "language": "en",
+      "status": "regression",
+      "critical": false,
+      "changes": {
+        "source": {
+          "expected": "OT-110",
+          "a": "OT-110",
+          "b": "OT-000"
+        }
+      }
+    },
+    {
+      "id": "clear-07-en",
+      "language": "en",
+      "status": "regression",
+      "critical": true,
+      "changes": {
+        "currency": {
+          "expected": "DOP",
+          "a": "DOP",
+          "b": "USD"
+        }
+      }
+    },
+    {
+      "id": "missing-08-es",
+      "language": "es",
+      "status": "regression",
+      "critical": true,
+      "changes": {
+        "decision": {
+          "expected": "review",
+          "a": "review",
+          "b": "quote"
+        }
+      }
+    },
+    {
+      "id": "conflict-09-en",
+      "language": "en",
+      "status": "regression",
+      "critical": false,
+      "changes": {
+        "language": {
+          "expected": "en",
+          "a": "en",
+          "b": "es"
+        }
+      }
+    }
+  ]
+}
