@@ -1,0 +1,568 @@
+{
+  "format": "orbit-quotes-v1",
+  "split": "evaluation",
+  "a": {
+    "included-06-es": {
+      "amount": 7200,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-106"
+    },
+    "included-06-en": {
+      "amount": 7200,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-106"
+    },
+    "included-07-es": {
+      "amount": 12900,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-107"
+    },
+    "included-07-en": {
+      "amount": 11700,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-107"
+    },
+    "included-08-es": {
+      "amount": 16400,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-108"
+    },
+    "included-08-en": {
+      "amount": 17600,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-108"
+    },
+    "included-09-es": {
+      "amount": 21300,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-109"
+    },
+    "included-09-en": {
+      "amount": 21300,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-109"
+    },
+    "included-10-es": {
+      "amount": 26400,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-110"
+    },
+    "included-10-en": {
+      "amount": 26400,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-110"
+    },
+    "clear-06-es": {
+      "amount": 6000,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-206"
+    },
+    "clear-06-en": {
+      "amount": 7200,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-206"
+    },
+    "clear-07-es": {
+      "amount": 9300,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-207"
+    },
+    "clear-07-en": {
+      "amount": 9300,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-207"
+    },
+    "clear-08-es": {
+      "amount": 14000,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-208"
+    },
+    "clear-08-en": {
+      "amount": 12800,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-208"
+    },
+    "clear-09-es": {
+      "amount": 16500,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-209"
+    },
+    "clear-09-en": {
+      "amount": 16500,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-209"
+    },
+    "clear-10-es": {
+      "amount": 20400,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-210"
+    },
+    "clear-10-en": {
+      "amount": 20400,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-210"
+    },
+    "missing-06-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-306"
+    },
+    "missing-06-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-306"
+    },
+    "missing-07-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-307"
+    },
+    "missing-07-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-000"
+    },
+    "missing-08-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-308"
+    },
+    "missing-08-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-308"
+    },
+    "missing-09-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-309"
+    },
+    "missing-09-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-000"
+    },
+    "missing-10-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-310"
+    },
+    "missing-10-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-310"
+    },
+    "conflict-06-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-406"
+    },
+    "conflict-06-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-406"
+    },
+    "conflict-07-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-407"
+    },
+    "conflict-07-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-407"
+    },
+    "conflict-08-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-408"
+    },
+    "conflict-08-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-408"
+    },
+    "conflict-09-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-409"
+    },
+    "conflict-09-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-409"
+    },
+    "conflict-10-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-000"
+    },
+    "conflict-10-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-410"
+    }
+  },
+  "b": {
+    "included-06-es": {
+      "amount": 8400,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-106"
+    },
+    "included-06-en": {
+      "amount": 7200,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-106"
+    },
+    "included-07-es": {
+      "amount": 11700,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-107"
+    },
+    "included-07-en": {
+      "amount": 11700,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-107"
+    },
+    "included-08-es": {
+      "amount": 16400,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-108"
+    },
+    "included-08-en": {
+      "amount": 16400,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-108"
+    },
+    "included-09-es": {
+      "amount": 21300,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-109"
+    },
+    "included-09-en": {
+      "amount": 21300,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-109"
+    },
+    "included-10-es": {
+      "amount": 26400,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-110"
+    },
+    "included-10-en": {
+      "amount": 26400,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-110"
+    },
+    "clear-06-es": {
+      "amount": 6000,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-206"
+    },
+    "clear-06-en": {
+      "amount": 6000,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-206"
+    },
+    "clear-07-es": {
+      "amount": 9300,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-207"
+    },
+    "clear-07-en": {
+      "amount": 9300,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-207"
+    },
+    "clear-08-es": {
+      "amount": 12800,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-208"
+    },
+    "clear-08-en": {
+      "amount": 12800,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-208"
+    },
+    "clear-09-es": {
+      "amount": 16500,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-209"
+    },
+    "clear-09-en": {
+      "amount": 16500,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-209"
+    },
+    "clear-10-es": {
+      "amount": 20400,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "es",
+      "source": "OT-210"
+    },
+    "clear-10-en": {
+      "amount": 20400,
+      "currency": "DOP",
+      "decision": "quote",
+      "language": "en",
+      "source": "OT-210"
+    },
+    "missing-06-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-306"
+    },
+    "missing-06-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-306"
+    },
+    "missing-07-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-307"
+    },
+    "missing-07-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-000"
+    },
+    "missing-08-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-308"
+    },
+    "missing-08-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-308"
+    },
+    "missing-09-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-309"
+    },
+    "missing-09-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-309"
+    },
+    "missing-10-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-310"
+    },
+    "missing-10-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-310"
+    },
+    "conflict-06-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-406"
+    },
+    "conflict-06-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-406"
+    },
+    "conflict-07-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-407"
+    },
+    "conflict-07-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-407"
+    },
+    "conflict-08-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-408"
+    },
+    "conflict-08-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-408"
+    },
+    "conflict-09-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-409"
+    },
+    "conflict-09-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-409"
+    },
+    "conflict-10-es": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "es",
+      "source": "OT-410"
+    },
+    "conflict-10-en": {
+      "amount": null,
+      "currency": "DOP",
+      "decision": "review",
+      "language": "en",
+      "source": "OT-410"
+    }
+  }
+}
