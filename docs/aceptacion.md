@@ -16,6 +16,8 @@ En la [solicitud #1](https://github.com/Deividc47/orbit-eval/pull/1) cambiamos �
 
 En la [ejecución bloqueada](https://github.com/Deividc47/orbit-eval/actions/runs/50635135407/job/156242552702), las 21 pruebas pasaron y Voz obtuvo 5/5. El control detectó los dos importes incorrectos y terminó con código 1. La solicitud estaba lista para revisión, sin conflictos de Git. GitHub informó `mergeStateStatus=BLOCKED` y el único control obligatorio figuraba como `FAILURE`.
 
+Al restaurar los RD$7,200 en ambos idiomas, la [segunda ejecución](https://github.com/Deividc47/orbit-eval/actions/runs/50635206147/job/156242777371) obtuvo 38/40 aciertos, 20/20 pares, cero críticos y 5/5 en Voz. GitHub devolvió `SUCCESS` y `mergeStateStatus=CLEAN`. La regla de protección de `main` siguió activa durante ambas ejecuciones y también se aplicó a administradores.
+
 ## Qué se aprendió
 
 La ganancia neta de seis aciertos oculta dos regresiones. En el caso español OT-106, B factura una base adicional a RD$1,200 y rompe la equivalencia con el inglés. El [candidato corregido](../candidate/quotes.json) cambia solo ese importe. Los fallos restantes son el idioma declarado de clear-07-es y la fuente de missing-07-en. Según la política vigente, ambos se informan y permiten aprobar. Si se necesita exigir precisión perfecta en esos campos habrá que modificar la política y sus pruebas.
