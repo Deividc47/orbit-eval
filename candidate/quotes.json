@@ -4,14 +4,14 @@
   "costUsd": 0,
   "results": {
     "included-06-es": {
-      "amount": 8400,
+      "amount": 7200,
       "currency": "DOP",
       "decision": "quote",
       "language": "es",
       "source": "OT-106"
     },
     "included-06-en": {
-      "amount": 8400,
+      "amount": 7200,
       "currency": "DOP",
       "decision": "quote",
       "language": "en",

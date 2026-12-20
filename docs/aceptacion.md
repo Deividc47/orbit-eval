@@ -1,4 +1,4 @@
-# Registro de aceptación local · Orbit Eval 0.1
+# Registro de aceptación · Orbit Eval 0.1
 
 Ensayo del 20 de diciembre de 2026 con Node 22.23.4. Los casos bilingües provienen de la simulación de Orbit API. La captura de Alcance Voz procede del código real aplicado a entradas ficticias. Ninguna de las pruebas llama a un modelo o mide precisión en producción.
 
@@ -9,6 +9,12 @@ Ensayo del 20 de diciembre de 2026 con Node 22.23.4. Los casos bilingües provie
 | [Cinco fallos deliberados](resultados/cinco-fallos.json) | 40 → 35 aciertos. Identificados los cinco IDs exactos, tres críticos y cero falsas alarmas en las 35 variantes sin alterar | 1 |
 | [Contrato de Voz](resultados/voz.json) | Dos propuestas por 7200 DOP y tres bloqueos sin cambiar el importe original. Cinco de cinco respuestas coinciden | 0 |
 | Entrada inválida | Archivo incompleto, mal formado, mayor de 1 MiB o con valores directos y anidados simultáneos | 2 |
+
+## Prueba de la rama protegida
+
+En la [solicitud #1](https://github.com/Deividc47/orbit-eval/pull/1) cambiamos únicamente los importes de `included-06-es` e `included-06-en` de RD$7,200 a RD$8,400. El [cambio de prueba](https://github.com/Deividc47/orbit-eval/pull/1/commits/ed970849415caf60929439d766ba5064568d1987) conserva la paridad de los 20 pares y llega justo al umbral de 36 aciertos. Así se aísla la regla de cero críticos.
+
+En la [ejecución bloqueada](https://github.com/Deividc47/orbit-eval/actions/runs/50635135407/job/156242552702), las 21 pruebas pasaron y Voz obtuvo 5/5. El control detectó los dos importes incorrectos y terminó con código 1. La solicitud estaba lista para revisión, sin conflictos de Git. GitHub informó `mergeStateStatus=BLOCKED` y el único control obligatorio figuraba como `FAILURE`.
 
 ## Qué se aprendió
 

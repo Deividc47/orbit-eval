@@ -48,11 +48,11 @@ assert.equal(evaluate(load('a'), load('b')).ready, true)
 - [x] Crear `scripts/check.mjs` y `.github/workflows/orbit-eval.yml`. Ejecutar primero las pruebas y después `npm run check` contra el candidato. Usar permisos de lectura. El fallo deliberado debe probarse en un subproceso y nunca confundirse con un candidato aprobado.
 - [x] Preparar `README.md` con una demostración de un minuto, formato, límites y activación del control obligatorio. Guardar un informe de aceptación con datos reales de las pruebas locales e identificar los resultados simulados.
 - [x] Verificar `npm test`, `npm run check` y `git diff --check`. Ensayar una copia limpia obtenida con `git archive HEAD`, sin proyectos hermanos, y comparar la captura de Voz con la generada desde su código. Confirmar con `git commit -m "ci: detener el control ante errores de cotización"`.
-- [ ] **Etapa externa futura.** Solo si se decide publicar, ejecutar el flujo en GitHub, exigir el control en la rama protegida y probar una solicitud deliberadamente incorrecta. No publicar en esta entrega.
+- [x] **Publicación posterior al piloto local.** Ejecutar el flujo en GitHub, exigir el control en la rama protegida y probar una [solicitud con un error crítico deliberado](https://github.com/Deividc47/orbit-eval/pull/1). [Resultados](../../aceptacion.md#prueba-de-la-rama-protegida).
 
 
 ## Cierre del piloto local · 20 de diciembre de 2026
 
 - Diseño y plan en Git. Los módulos de los repositorios fuente permanecen intactos. La captura regenerada de Alcance Voz y la copia del motor de Orbit coincidieron con sus referencias.
 - 21 pruebas correctas en una exportación limpia sin node_modules. El control combinado devolvió 0 para la demostración reparada, 1 con regresiones y 2 con un archivo ausente. Los cuatro informes JSON fueron idénticos al repetir las pruebas en esa copia.
-- [Registro de aceptación](../../aceptacion.md) y [guía rápida](../../../README.md). Se mantuvo la entrega local. La etapa externa queda fuera de esta iteración.
+- [Registro de aceptación](../../aceptacion.md) y [guía rápida](../../../README.md). El piloto se entregó primero en local. La publicación y la prueba remota se realizaron en una segunda etapa.
